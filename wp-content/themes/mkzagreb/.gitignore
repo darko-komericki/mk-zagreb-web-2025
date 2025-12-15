@@ -27,3 +27,4 @@ npm-debug.log*
 # Cache
 *.cache
 .phpunit.result.cache
+public/hot
