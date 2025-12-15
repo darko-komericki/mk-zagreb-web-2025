@@ -1,7 +1,8 @@
 /*
  * Prose styles for article content
  */
-.prose {
+.prose,
+.editor-styles-wrapper {
   font-family: var(--font-inter);
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
@@ -15,6 +16,12 @@
     font-weight: 600;
     line-height: var(--leading-tight);
     color: var(--color-charcoal-900);
+  }
+
+  & :where(h1) {
+    font-size: var(--text-2xl);
+    margin-top: var(--spacing-2xl);
+    margin-bottom: var(--spacing-md);
   }
 
   & :where(h2) {
@@ -98,7 +105,8 @@
   }
 
   & :where(code) {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.875em;
     background-color: var(--color-charcoal-100);
     padding: 0.125em 0.375em;
@@ -106,7 +114,8 @@
   }
 
   & :where(pre) {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: var(--text-sm);
     background-color: var(--color-charcoal-900);
     color: var(--color-charcoal-100);

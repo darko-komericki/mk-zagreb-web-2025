@@ -81,7 +81,7 @@
 
   /* Mobile panel */
   .nav__mobile {
-    @apply md:hidden overflow-hidden transition-all duration-300;
+    @apply md:hidden overflow-hidden transition-all duration-300 bg-charcoal-900;
   }
 
   .nav__mobile-inner {

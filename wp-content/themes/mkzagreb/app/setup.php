@@ -77,6 +77,7 @@ add_action('after_setup_theme', function () {
      */
     register_nav_menus([
         'primary_navigation' => __('Glavna navigacija', 'sage'),
+        'secondary_navigation' => __('Sekundarna navigacija', 'sage'),
     ]);
 
     /**

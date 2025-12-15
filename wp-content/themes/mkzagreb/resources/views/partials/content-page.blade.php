@@ -12,7 +12,7 @@
   </figure>
 @endif
 
-<div class="prose prose-charcoal max-w-(--measure-base)">
+<div class="prose prose-charcoal">
   @php(the_content())
 </div>
 

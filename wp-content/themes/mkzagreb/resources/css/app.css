@@ -10,6 +10,7 @@
 @import "./components/image-break.css";
 @import "./components/prose.css";
 @import "./components/pagination.css";
+@import "./components/contact-form.css";
 
 @source "../views/";
 @source "../../app/";

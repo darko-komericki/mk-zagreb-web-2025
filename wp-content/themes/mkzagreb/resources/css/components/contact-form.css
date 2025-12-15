@@ -1,0 +1,135 @@
+/*
+ * Contact Form 7 Styles
+ */
+
+.wpcf7-form {
+  @apply flex flex-col gap-xs font-inter md:max-w-2/3 mx-auto my-xl;
+}
+
+.wpcf7-form-control-wrap {
+  @apply mb-md;
+}
+
+.wpcf7-form label {
+  @apply block text-sm font-medium text-charcoal-700;
+}
+
+/* Text inputs and textarea */
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="email"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="url"],
+.wpcf7-form input[type="number"],
+.wpcf7-form input[type="date"],
+.wpcf7-form textarea,
+.wpcf7-form select {
+  @apply w-full py-(--spacing-sm) px-(--spacing-md) font-inter text-base text-charcoal-800 bg-white border border-charcoal-300 rounded-none transition-all duration-150;
+}
+
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="email"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="url"]:focus,
+.wpcf7-form input[type="number"]:focus,
+.wpcf7-form input[type="date"]:focus,
+.wpcf7-form textarea:focus,
+.wpcf7-form select:focus {
+  @apply outline-none border-primary-500 ring-3 ring-primary-100;
+}
+
+.wpcf7-form textarea {
+  @apply min-h-[150px] resize-y;
+}
+
+/* Placeholder */
+.wpcf7-form input::placeholder,
+.wpcf7-form textarea::placeholder {
+  @apply text-charcoal-400;
+}
+
+/* Submit button */
+.wpcf7-form input[type="submit"] {
+  --btn-cut: 0.75rem;
+  @apply inline-flex items-center justify-center gap-(--spacing-xs) py-(--spacing-sm) px-(--spacing-lg) font-inter text-base font-medium text-white bg-primary-500 border-none cursor-pointer transition-all duration-150;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--btn-cut)) 0,
+    100% var(--btn-cut),
+    100% 100%,
+    var(--btn-cut) 100%,
+    0 calc(100% - var(--btn-cut))
+  );
+}
+
+.wpcf7-form input[type="submit"]:hover {
+  @apply bg-primary-600;
+}
+
+.wpcf7-form input[type="submit"]:active {
+  @apply bg-primary-700;
+}
+
+.wpcf7-form input[type="submit"]:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+/* Checkbox and radio */
+.wpcf7-form input[type="checkbox"],
+.wpcf7-form input[type="radio"] {
+  @apply w-[1.125rem] h-[1.125rem] mr-(--spacing-xs) align-middle accent-primary-500;
+}
+
+.wpcf7-form .wpcf7-list-item {
+  @apply block m-0;
+}
+
+.wpcf7-form .wpcf7-list-item label {
+  @apply inline font-normal;
+}
+
+/* Validation states */
+.wpcf7-form .wpcf7-not-valid {
+  @apply border-red-500;
+}
+
+.wpcf7-form .wpcf7-not-valid:focus {
+  @apply ring-3 ring-red-100;
+}
+
+.wpcf7-form .wpcf7-not-valid-tip {
+  @apply block text-sm text-red-600;
+}
+
+/* Response messages */
+.wpcf7-form .wpcf7-response-output {
+  @apply p-(--spacing-md) mt-(--spacing-lg) text-sm border;
+}
+
+.wpcf7-form.sent .wpcf7-response-output {
+  @apply bg-primary-50 border-primary-500 text-primary-700;
+}
+
+.wpcf7-form.failed .wpcf7-response-output,
+.wpcf7-form.aborted .wpcf7-response-output,
+.wpcf7-form.spam .wpcf7-response-output,
+.wpcf7-form.invalid .wpcf7-response-output {
+  @apply bg-red-50 border-red-500 text-red-700;
+}
+
+/* Spinner */
+.wpcf7-form .wpcf7-spinner {
+  @apply ml-(--spacing-sm) align-middle;
+}
+
+/* Acceptance checkbox */
+.wpcf7-form .wpcf7-acceptance {
+  @apply text-sm text-charcoal-600;
+}
+
+.wpcf7-form .wpcf7-acceptance a {
+  @apply text-primary-500 underline;
+}
+
+.wpcf7-form .wpcf7-acceptance a:hover {
+  @apply text-primary-600;
+}

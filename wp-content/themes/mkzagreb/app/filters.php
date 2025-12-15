@@ -123,3 +123,8 @@ add_action('template_redirect', function () {
         exit;
     }
 });
+
+/**
+ * Disable Contact Form 7 automatic paragraph wrapping.
+ */
+add_filter('wpcf7_autop_or_not', '__return_false');
