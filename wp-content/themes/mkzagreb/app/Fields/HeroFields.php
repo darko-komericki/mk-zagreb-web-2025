@@ -51,11 +51,13 @@ class HeroFields extends AbstractFields
     public static function get(int $postId = null): array
     {
         $postId = $postId ?: get_the_ID();
+        $imageId = (int) carbon_get_post_meta($postId, 'hero_image');
 
         return [
             'title' => carbon_get_post_meta($postId, 'hero_title') ?: __('Dobrodošli', THEME_TEXT_DOMAIN),
             'subtitle' => carbon_get_post_meta($postId, 'hero_subtitle') ?: null,
-            'image' => self::getImageUrl((int) carbon_get_post_meta($postId, 'hero_image')),
+            'image' => self::getImageUrl($imageId),
+            'imageId' => $imageId ?: null,
             'imageCaption' => carbon_get_post_meta($postId, 'hero_image_caption') ?: '',
             'overlay' => carbon_get_post_meta($postId, 'hero_overlay') ?: 'gradient',
             'align' => carbon_get_post_meta($postId, 'hero_align') ?: 'left',

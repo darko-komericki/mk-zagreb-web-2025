@@ -6,7 +6,18 @@
 
 @if ($hero['image'])
     @push('preload')
-        <link rel="preload" as="image" href="{{ $hero['image'] }}" fetchpriority="high">
+        @if ($hero['imageId'])
+            <link
+              rel="preload"
+              as="image"
+              href="{{ $hero['image'] }}"
+              imagesrcset="{{ wp_get_attachment_image_srcset($hero['imageId'], 'full') }}"
+              imagesizes="100vw"
+              fetchpriority="high"
+            >
+        @else
+            <link rel="preload" as="image" href="{{ $hero['image'] }}" fetchpriority="high">
+        @endif
     @endpush
 @endif
 
@@ -14,7 +25,7 @@
 
 @section('content')
     {{-- Fixed Hero Section --}}
-    <x-hero :title="$hero['title']" :subtitle="$hero['subtitle']" :image="$hero['image']" :image-caption="$hero['imageCaption']" :overlay="$hero['overlay']" :align="$hero['align']" :height="$hero['height']"
+    <x-hero :title="$hero['title']" :subtitle="$hero['subtitle']" :image="$hero['image']" :image-id="$hero['imageId']" :image-caption="$hero['imageCaption']" :overlay="$hero['overlay']" :align="$hero['align']" :height="$hero['height']"
         :show-scroll="$hero['showScroll']">
         @include('partials.hero-posts', ['posts' => $latestPosts])
     </x-hero>

@@ -5,6 +5,7 @@
   'ctaUrl' => '#',
   'ctaVariant' => 'action',
   'image' => null,
+  'imageId' => null,
   'imageCaption' => null,
   'overlay' => 'dark',
   'align' => 'center',
@@ -86,13 +87,24 @@
       x-transition:enter-start="opacity-0 scale-105"
       x-transition:enter-end="opacity-100 scale-100"
     >
-      <img
-        src="{{ $image }}"
-        alt=""
-        class="hero__image"
-        fetchpriority="high"
-        @load="onImageLoad()"
-      >
+      @if($imageId)
+        {!! wp_get_attachment_image($imageId, 'full', false, [
+          'class' => 'hero__image',
+          'fetchpriority' => 'high',
+          'decoding' => 'async',
+          'sizes' => '100vw',
+          'x-on:load' => 'onImageLoad()',
+        ]) !!}
+      @else
+        <img
+          src="{{ $image }}"
+          alt=""
+          class="hero__image"
+          fetchpriority="high"
+          decoding="async"
+          @load="onImageLoad()"
+        >
+      @endif
       @if($imageCaption)
         <span class="hero__caption">{!! $imageCaption !!}</span>
       @endif
