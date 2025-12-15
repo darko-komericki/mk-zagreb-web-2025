@@ -1,0 +1,53 @@
+/**
+ * Intro Section Styles
+ */
+
+@layer components {
+  .intro-section {
+    @apply bg-light;
+  }
+
+  .intro-text {
+    @apply font-tektur text-center font-black uppercase text-lg md:text-xl lg:text-4xl text-charcoal-800 leading-tight;
+  }
+
+  .intro-text p {
+    @apply mb-8 last:mb-0;
+  }
+
+  .intro-text__image {
+    @apply inline-block;
+    height: 0.65lh;
+    width: auto;
+    vertical-align: -0.015em;
+    animation: flip-y 2s steps(1) infinite;
+  }
+
+  .intro-text__image:nth-of-type(2) {
+    animation-delay: 0.66s;
+  }
+
+  .intro-text__image:nth-of-type(3) {
+    animation-delay: 1.33s;
+  }
+
+  .intro-text__word {
+    visibility: hidden;
+  }
+
+  .intro-text__word.is-visible {
+    visibility: visible;
+  }
+
+  @keyframes flip-y {
+    0%, 45% {
+      transform: rotateY(0deg);
+    }
+    50%, 95% {
+      transform: rotateY(180deg);
+    }
+    100% {
+      transform: rotateY(360deg);
+    }
+  }
+}

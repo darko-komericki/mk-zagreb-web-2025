@@ -1,0 +1,106 @@
+/**
+ * Hero Component Styles
+ */
+
+@layer components {
+  .hero {
+    @apply relative flex items-center justify-center overflow-hidden;
+  }
+
+  /* Height variants */
+  .hero--screen {
+    min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+  }
+
+  .hero--large {
+    @apply min-h-[80vh];
+  }
+
+  .hero--medium {
+    @apply min-h-[60vh];
+  }
+
+  .hero--small {
+    @apply min-h-[40vh];
+  }
+
+  /* Background */
+  .hero__background {
+    @apply absolute inset-0;
+  }
+
+  .hero__image {
+    @apply w-full h-full object-cover;
+  }
+
+  .hero__caption {
+    @apply absolute bottom-0 left-0 px-sm py-xs text-xs text-white/50 z-10;
+  }
+
+  /* Overlay variants */
+  .hero__overlay {
+    @apply absolute inset-0;
+  }
+
+  .hero__overlay--dark {
+    @apply bg-charcoal-900/70;
+  }
+
+  .hero__overlay--darker {
+    @apply bg-charcoal-900/85;
+  }
+
+  .hero__overlay--light {
+    @apply bg-charcoal-900/50;
+  }
+
+  .hero__overlay--gradient {
+    @apply bg-gradient-to-t from-charcoal-900 via-charcoal-900/60 to-charcoal-900/30;
+  }
+
+  /* Content */
+  .hero__content {
+    @apply relative z-10 container mx-auto px-6 pt-30 pb-20 flex flex-col;
+  }
+
+  /* Alignment variants */
+  .hero__content--left {
+    @apply text-left items-start;
+  }
+
+  .hero__content--center {
+    @apply text-center items-center;
+  }
+
+  .hero__content--right {
+    @apply text-right items-end;
+  }
+
+  /* Title */
+  .hero__title {
+    @apply font-tektur text-balance text-2xl md:max-w-1/2 md:text-6xl lg:text-7xl font-black text-white uppercase leading-none mb-6;
+  }
+
+  /* Subtitle */
+  .hero__subtitle {
+    @apply font-inter text-balance md:max-w-1/2 text-lg md:text-lg text-white/80 mb-10;
+  }
+
+  /* CTA container */
+  .hero__cta {
+    @apply flex flex-wrap gap-4;
+  }
+
+  .hero__cta--center {
+    @apply justify-center;
+  }
+
+  /* Scroll indicator */
+  .hero__scroll {
+    @apply absolute bottom-8 left-1/2 -translate-x-1/2 text-white/60 animate-bounce;
+  }
+
+  .hero__scroll-icon {
+    @apply w-6 h-6;
+  }
+}

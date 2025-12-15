@@ -1,0 +1,107 @@
+/**
+ * Navigation Component Styles
+ */
+
+:root {
+  --nav-height: 4.5rem; /* h-18 = 72px = 4.5rem */
+  --nav-wrapper-height: calc(var(--nav-height) + var(--announcement-bar-height, 0px));
+}
+
+@layer components {
+  .nav__wrapper {
+    @apply fixed left-0 right-0 z-50 transition-transform duration-300;
+    top: var(--wp-admin--admin-bar--height, 0px);
+  }
+
+  .nav {
+    @apply transition-colors duration-300;
+  }
+
+  /* Variants */
+  .nav--dark {
+    @apply bg-charcoal-900 text-white;
+  }
+
+  .nav--light {
+    @apply bg-white text-charcoal-900;
+  }
+
+  .nav--transparent {
+    @apply bg-transparent text-white;
+  }
+
+  .nav--static {
+    @apply relative;
+  }
+
+  /* Container */
+  .nav__container {
+    @apply container mx-auto px-6;
+  }
+
+  .nav__inner {
+    @apply flex items-center justify-between h-18;
+  }
+
+  /* Logo */
+  .nav__logo {
+    @apply flex h-full items-center flex-shrink-0 relative;
+  }
+
+  /* Desktop menu */
+  .nav__menu {
+    @apply hidden md:flex items-center gap-8;
+  }
+
+  .nav__menu-list {
+    @apply flex items-center gap-8;
+  }
+
+  .nav__menu-list a {
+    @apply font-tektur text-sm font-semibold uppercase tracking-wide hover:text-red-500 transition-colors;
+  }
+
+  .nav__menu-list .current-menu-item a,
+  .nav__menu-list .current_page_item a {
+    @apply text-red-500;
+  }
+
+  /* Mobile toggle */
+  .nav__toggle {
+    @apply md:hidden relative w-10 h-10 flex items-center justify-center;
+  }
+
+  .nav__toggle-icon {
+    @apply w-6 h-5 relative flex flex-col justify-between;
+  }
+
+  .nav__toggle-bar {
+    @apply block h-0.5 w-full bg-current transform transition-all duration-300 origin-center;
+  }
+
+  /* Mobile panel */
+  .nav__mobile {
+    @apply md:hidden overflow-hidden transition-all duration-300;
+  }
+
+  .nav__mobile-inner {
+    @apply px-6 py-6 space-y-4 border-t border-white/10;
+  }
+
+  .nav__mobile-list {
+    @apply space-y-4;
+  }
+
+  .nav__mobile-list a {
+    @apply block font-tektur text-lg font-semibold uppercase tracking-wide hover:text-red-500 transition-colors;
+  }
+
+  .nav__mobile-list .current-menu-item a,
+  .nav__mobile-list .current_page_item a {
+    @apply text-red-500;
+  }
+
+  .nav__mobile-cta {
+    @apply pt-4;
+  }
+}

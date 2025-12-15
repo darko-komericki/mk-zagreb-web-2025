@@ -1,0 +1,53 @@
+/**
+ * Announcement Bar Styles
+ */
+
+:root {
+  --announcement-bar-height: 0px;
+}
+
+@layer components {
+  .announcement-bar {
+    @apply bg-red-500 text-white text-sm relative z-50;
+  }
+
+  .announcement-bar__inner {
+    @apply container mx-auto px-6 py-1 flex items-center gap-4;
+  }
+
+  .announcement-bar__content {
+    @apply flex-1 overflow-hidden relative;
+  }
+
+  .announcement-bar__content::after {
+    content: '';
+    @apply absolute right-0 top-0 bottom-0 w-8 pointer-events-none z-10 transition-opacity duration-200;
+    background: linear-gradient(to right, transparent, var(--color-red-500));
+  }
+
+  .announcement-bar__content.is-scrolled-end::after {
+    @apply opacity-0;
+  }
+
+  .announcement-bar__text {
+    @apply font-inter whitespace-nowrap overflow-x-auto text-center;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .announcement-bar__text::-webkit-scrollbar {
+    display: none;
+  }
+
+  .announcement-bar__cta {
+    @apply inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:no-underline transition-all ml-2;
+  }
+
+  .announcement-bar__cta-icon {
+    @apply w-4 h-4;
+  }
+
+  .announcement-bar__close {
+    @apply flex-shrink-0 p-1 rounded hover:bg-white/20 transition-colors;
+  }
+}

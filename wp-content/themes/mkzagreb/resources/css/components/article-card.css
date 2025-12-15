@@ -1,0 +1,75 @@
+/**
+ * Article Card Component Styles
+ */
+
+@layer components {
+  /* Grid container for cards */
+  .article-grid {
+    @apply grid grid-cols-1 gap-6 md:gap-8 w-full;
+  }
+
+  /* 3 columns - staggered layout (hero style) */
+  .article-grid--3-cols {
+    @apply md:grid-cols-3 md:gap-12 lg:gap-24;
+  }
+
+  .article-grid--3-cols .article-card:nth-child(3n+2) {
+    @apply md:mt-12;
+  }
+
+  .article-grid--3-cols .article-card:nth-child(3n+3) {
+    @apply md:mt-24;
+  }
+
+  /* 2 columns */
+  .article-grid--2-cols {
+    @apply md:grid-cols-2 md:gap-8 lg:gap-12;
+  }
+
+  /* 4 columns */
+  .article-grid--4-cols {
+    @apply md:grid-cols-2 lg:grid-cols-4 md:gap-6 lg:gap-8;
+  }
+
+  /* Card */
+  .article-card {
+  }
+
+  .article-card__image-link {
+    @apply block mb-4 overflow-hidden;
+  }
+
+  .article-card__image {
+    @apply w-full aspect-video object-cover transition-transform duration-300;
+  }
+
+  .article-card__image-link:hover .article-card__image {
+    @apply scale-105;
+  }
+
+  .article-card__title {
+    @apply font-tektur text-lg font-bold uppercase mb-2 text-balance leading-tight tracking-wider;
+  }
+
+  .article-card__excerpt {
+    @apply font-inter text-sm mb-4 text-balance leading-normal line-clamp-2;
+  }
+
+  /* Light variant (for dark backgrounds) */
+  .article-card--light .article-card__title {
+    @apply text-white;
+  }
+
+  .article-card--light .article-card__excerpt {
+    @apply text-white/70;
+  }
+
+  /* Dark variant (for light backgrounds) */
+  .article-card--dark .article-card__title {
+    @apply text-charcoal-900;
+  }
+
+  .article-card--dark .article-card__excerpt {
+    @apply text-charcoal-600;
+  }
+}

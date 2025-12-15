@@ -1,0 +1,56 @@
+/*
+ * Pagination component
+ */
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination__item a,
+.pagination__item span {
+  --btn-cut: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 var(--spacing-sm);
+  font-family: var(--font-inter);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--btn-cut)) 0,
+    100% var(--btn-cut),
+    100% 100%,
+    var(--btn-cut) 100%,
+    0 calc(100% - var(--btn-cut))
+  );
+}
+
+.pagination__item a {
+  color: var(--color-charcoal-700);
+  background-color: var(--color-charcoal-100);
+}
+
+.pagination__item a:hover {
+  color: white;
+  background-color: var(--color-primary-500);
+}
+
+.pagination__item span.current {
+  color: white;
+  background-color: var(--color-primary-500);
+}
+
+.pagination__item span.dots {
+  color: var(--color-charcoal-400);
+  background-color: transparent;
+  clip-path: none;
+}

@@ -1,0 +1,118 @@
+.info-card {
+  --card-cut: 1.5rem;
+  @apply relative bg-white p-xl;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--card-cut)) 0,
+    100% var(--card-cut),
+    100% 100%,
+    var(--card-cut) 100%,
+    0 calc(100% - var(--card-cut))
+  );
+}
+
+.info-card__header {
+  @apply flex items-center gap-sm mb-lg pb-sm border-b-2 border-charcoal-200;
+}
+
+.info-card__icon {
+  @apply shrink-0 w-6 h-6 text-primary-500;
+}
+
+.info-card__icon svg {
+  @apply w-full h-full;
+}
+
+.info-card__title {
+  @apply font-tektur text-lg font-bold text-charcoal-900 m-0;
+}
+
+.info-card__content {
+  @apply font-inter text-base leading-relaxed text-charcoal-700;
+}
+
+/* Schedule styling */
+.info-card__schedule {
+  @apply m-0 p-0 list-none;
+}
+
+.info-card__schedule li {
+  @apply py-3xs;
+}
+
+/* Contacts styling */
+.info-card__contacts {
+  @apply m-0 p-0 list-none;
+}
+
+.info-card__contacts li {
+  @apply py-xs;
+}
+
+.info-card__contacts a {
+  @apply underline hover:no-underline;
+}
+
+/* Variants */
+.info-card--primary {
+  @apply bg-primary-500;
+}
+
+.info-card--primary .info-card__header {
+  @apply border-primary-400;
+}
+
+.info-card--primary .info-card__icon {
+  @apply text-white;
+}
+
+.info-card--primary .info-card__title {
+  @apply text-white;
+}
+
+.info-card--primary .info-card__content,
+.info-card--primary .info-card__schedule {
+  @apply text-primary-100;
+}
+
+.info-card--navy {
+  @apply bg-navy-500;
+}
+
+.info-card--navy .info-card__header {
+  @apply border-navy-400;
+}
+
+.info-card--navy .info-card__icon {
+  @apply text-gold-400;
+}
+
+.info-card--navy .info-card__title {
+  @apply text-white;
+}
+
+.info-card--navy .info-card__content,
+.info-card--navy .info-card__schedule {
+  @apply text-navy-100;
+}
+
+.info-card--gold {
+  @apply bg-gold-500;
+}
+
+.info-card--gold .info-card__header {
+  @apply border-gold-600;
+}
+
+.info-card--gold .info-card__icon {
+  @apply text-charcoal-900;
+}
+
+.info-card--gold .info-card__title {
+  @apply text-charcoal-900;
+}
+
+.info-card--gold .info-card__content,
+.info-card--gold .info-card__schedule {
+  @apply text-charcoal-700;
+}
