@@ -104,4 +104,22 @@
   .nav__mobile-cta {
     @apply pt-4;
   }
+
+  /* Action menu */
+  .nav__action-list {
+    @apply flex items-center gap-4;
+  }
+
+  .nav__action-list a {
+    @apply inline-flex items-center justify-center gap-xs py-xs px-md font-inter text-sm font-medium text-white bg-red-500 cursor-pointer transition-all duration-150 hover:bg-red-600;
+    clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0.5rem 100%, 0 calc(100% - 0.5rem));
+  }
+
+  .nav__action-list--mobile {
+    @apply flex-col;
+  }
+
+  .nav__action-list--mobile a {
+    @apply w-full text-center;
+  }
 }

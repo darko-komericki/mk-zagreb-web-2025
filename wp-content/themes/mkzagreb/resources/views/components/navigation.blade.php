@@ -2,8 +2,6 @@
   'variant' => 'dark',
   'scrollVariant' => null,
   'items' => null,
-  'ctaText' => null,
-  'ctaUrl' => null,
   'static' => false,
 ])
 
@@ -29,8 +27,6 @@
     default => 'negative',
   };
 
-  $ctaText = $ctaText ?? __('Pridruži se', THEME_TEXT_DOMAIN);
-  $ctaUrl = $ctaUrl ?? '#';
   $staticClass = $static ? 'nav--static' : '';
   $hasScrollVariant = $scrollVariant && $scrollVariant !== $variant;
 @endphp
@@ -79,7 +75,17 @@
             'fallback_cb' => false,
           ]) !!}
         @endif
-        <a href="{{ $ctaUrl }}" class="btn btn-sm btn-action">{{ $ctaText }}</a>
+        @if (has_nav_menu('action_navigation'))
+          {!! wp_nav_menu([
+            'theme_location' => 'action_navigation',
+            'menu_class' => 'nav__action-list',
+            'echo' => false,
+            'container' => false,
+            'items_wrap' => '<ul class="%2$s">%3$s</ul>',
+            'fallback_cb' => false,
+            'depth' => 1,
+          ]) !!}
+        @endif
       </div>
 
       {{-- Mobile Menu Button --}}
@@ -127,9 +133,19 @@
           'fallback_cb' => false,
         ]) !!}
       @endif
-      <div class="nav__mobile-cta">
-        <a href="{{ $ctaUrl }}" class="btn btn-sm btn-action w-full text-center">{{ $ctaText }}</a>
-      </div>
+      @if (has_nav_menu('action_navigation'))
+        <div class="nav__mobile-cta">
+          {!! wp_nav_menu([
+            'theme_location' => 'action_navigation',
+            'menu_class' => 'nav__action-list nav__action-list--mobile',
+            'echo' => false,
+            'container' => false,
+            'items_wrap' => '<ul class="%2$s">%3$s</ul>',
+            'fallback_cb' => false,
+            'depth' => 1,
+          ]) !!}
+        </div>
+      @endif
     </div>
   </div>
 </nav>
