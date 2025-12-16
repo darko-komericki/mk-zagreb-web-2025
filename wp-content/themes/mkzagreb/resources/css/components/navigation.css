@@ -103,16 +103,20 @@
   }
 
   .nav__mobile-list {
-    @apply space-y-4;
+    @apply space-y-4 w-full;
+  }
+
+  .nav__mobile-list li {
+    @apply w-full;
   }
 
   .nav__mobile-list a {
-    @apply block font-tektur text-lg font-semibold uppercase tracking-wide hover:text-red-500 transition-colors;
+    @apply block font-tektur text-lg font-semibold uppercase tracking-wide hover:text-primary-500 transition-colors;
   }
 
   .nav__mobile-list .current-menu-item a,
   .nav__mobile-list .current_page_item a {
-    @apply text-red-500;
+    @apply text-primary-500;
   }
 
   .nav__mobile-cta {
@@ -130,7 +134,7 @@
   }
 
   .nav__action-list--mobile {
-    @apply flex-col;
+    @apply flex-col w-full;
   }
 
   .nav__action-list--mobile a {

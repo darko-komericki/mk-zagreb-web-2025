@@ -22,7 +22,7 @@
   .announcement-bar__content::after {
     content: '';
     @apply absolute right-0 top-0 bottom-0 w-8 pointer-events-none z-10 transition-opacity duration-200;
-    background: linear-gradient(to right, transparent, var(--color-red-500));
+    background: linear-gradient(to right, transparent, var(--color-primary-500));
   }
 
   .announcement-bar__content.is-scrolled-end::after {
