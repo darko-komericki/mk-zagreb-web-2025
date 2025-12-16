@@ -17,7 +17,7 @@
 
 .image-break__item::after {
   content: '';
-  @apply absolute inset-0 bg-primary-900/70 pointer-events-none;
+  @apply absolute inset-0 bg-primary-600/70 pointer-events-none;
 }
 
 .image-break__caption {

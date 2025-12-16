@@ -19,7 +19,7 @@
 
   /* Variants */
   .nav--dark {
-    @apply bg-charcoal-900 text-white;
+    @apply bg-primary-800 text-white;
   }
 
   .nav--light {
@@ -58,12 +58,26 @@
   }
 
   .nav__menu-list a {
-    @apply font-tektur text-sm font-semibold uppercase tracking-wide hover:text-red-500 transition-colors;
+    @apply font-tektur text-sm font-semibold uppercase tracking-wide transition-colors relative;
+  }
+
+  .nav__menu-list a::after {
+    content: '';
+    @apply absolute left-0 bottom-0 h-0.5 w-0 bg-white transition-all duration-300;
+  }
+
+  .nav__menu-list a:hover::after {
+    @apply w-full;
   }
 
   .nav__menu-list .current-menu-item a,
   .nav__menu-list .current_page_item a {
-    @apply text-red-500;
+    @apply text-white;
+  }
+
+  .nav__menu-list .current-menu-item a::after,
+  .nav__menu-list .current_page_item a::after {
+    @apply w-full;
   }
 
   /* Mobile toggle */
@@ -111,7 +125,7 @@
   }
 
   .nav__action-list a {
-    @apply inline-flex items-center justify-center gap-xs py-xs px-md font-inter text-sm font-medium text-white bg-red-500 cursor-pointer transition-all duration-150 hover:bg-red-600;
+    @apply inline-flex items-center justify-center gap-xs py-xs px-md font-inter text-sm font-medium text-white bg-primary-500 cursor-pointer transition-all duration-150 hover:bg-primary-600;
     clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0.5rem 100%, 0 calc(100% - 0.5rem));
   }
 

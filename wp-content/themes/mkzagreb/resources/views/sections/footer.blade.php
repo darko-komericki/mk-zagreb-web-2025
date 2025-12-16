@@ -1,4 +1,4 @@
-<footer class="bg-charcoal-900 text-white py-8">
+<footer class="bg-primary-800 text-white py-8">
   <div class="container mx-auto px-6">
     <div class="flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm text-charcoal-400 m-0">

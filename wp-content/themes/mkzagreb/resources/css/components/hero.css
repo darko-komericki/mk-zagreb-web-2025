@@ -43,19 +43,19 @@
   }
 
   .hero__overlay--dark {
-    @apply bg-charcoal-900/70;
+    @apply bg-primary-800/85;
   }
 
   .hero__overlay--darker {
-    @apply bg-charcoal-900/85;
+    @apply bg-primary-700/95;
   }
 
   .hero__overlay--light {
-    @apply bg-charcoal-900/50;
+    @apply bg-primary-700/60;
   }
 
   .hero__overlay--gradient {
-    @apply bg-gradient-to-t from-charcoal-900 via-charcoal-900/60 to-charcoal-900/30;
+    @apply bg-gradient-to-t from-primary-700 via-primary-700/60 to-primary-700/30;
   }
 
   /* Content */
