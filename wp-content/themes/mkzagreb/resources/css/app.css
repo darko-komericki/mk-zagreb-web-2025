@@ -1,16 +1,16 @@
-@import "tailwindcss" theme(static);
-@import "lenis/dist/lenis.css";
-@import "./theme.css";
-@import "./components/announcement-bar.css";
-@import "./components/hero.css";
-@import "./components/navigation.css";
-@import "./components/article-card.css";
-@import "./components/intro-section.css";
-@import "./components/info-card.css";
-@import "./components/image-break.css";
-@import "./components/prose.css";
-@import "./components/pagination.css";
-@import "./components/contact-form.css";
+@import 'tailwindcss' theme(static);
+@import 'lenis/dist/lenis.css';
+@import './theme.css';
+@import './components/announcement-bar.css';
+@import './components/hero.css';
+@import './components/navigation.css';
+@import './components/article-card.css';
+@import './components/intro-section.css';
+@import './components/info-card.css';
+@import './components/image-break.css';
+@import './components/prose.css';
+@import './components/pagination.css';
+@import './components/contact-form.css';
 
 @source "../views/";
 @source "../../app/";
@@ -30,7 +30,7 @@
   .font-tektur {
     font-optical-sizing: auto;
     font-style: normal;
-    font-variation-settings: "wdth" 100;
+    font-variation-settings: 'wdth' 100;
   }
 }
 
@@ -227,4 +227,13 @@
   .btn-ghost:hover {
     background-color: var(--color-primary-50);
   }
+}
+
+.error404 #app {
+}
+
+.error404 footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
 }
