@@ -1,0 +1,36 @@
+# WordPress core
+/*.php
+/license.txt
+/readme.html
+/wp-admin/
+/wp-includes/
+
+# WordPress config (contains salts/secrets)
+/wp-config.php
+/wp-config-sample.php
+
+# WordPress content (except theme)
+/wp-content/index.php
+/wp-content/plugins/
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/mu-plugins/
+/wp-content/themes/index.php
+/wp-content/themes/twenty*/
+/wp-content/db.php
+/wp-content/advanced-cache.php
+/wp-content/object-cache.php
+/wp-content/ai1wm-backups/
+/wp-content/cache/
+/wp-content/elm-logs/
+
+# Server config
+/.htaccess
+
+# Track DDEV config and wp-config-ddev.php
+!/wp-config-ddev.php
+!/.ddev/
+
+# OS files
+.DS_Store
+Thumbs.db
