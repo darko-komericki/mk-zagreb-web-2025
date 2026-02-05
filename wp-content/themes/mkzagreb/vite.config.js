@@ -4,6 +4,8 @@ import laravel from 'laravel-vite-plugin';
 import { wordpressPlugin, wordpressThemeJson } from '@roots/vite-plugin';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 
+const isDdev = process.env.IS_DDEV_PROJECT === 'true';
+
 export default defineConfig({
   base: '/wp-content/themes/mkzagreb/public/build/',
   plugins: [
@@ -48,5 +50,8 @@ export default defineConfig({
   },
   server: {
     cors: true,
+    ...(isDdev && {
+      origin: 'https://mkzagreb.ddev.site:5173',
+    }),
   },
 });
